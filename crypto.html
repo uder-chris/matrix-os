@@ -1,204 +1,78 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ESCAPE THE MATRIX – MATRIX OS</title><meta name="color-scheme" content="dark">
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATRIX CRYPTO</title>
 <style>
-:root{color-scheme:dark;--g:#00ff9c;--p:#131c27;--l:#2a3b50;--m:#8aa0b4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#dbe8f2;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-button{font:inherit;cursor:pointer}canvas{display:block}
-#intro,#boot,#os,#story{position:fixed;inset:0}#cv{width:100%;height:100%}
-.bar{position:absolute;left:0;right:0;height:11%;background:#000}.bar.t{top:0}.bar.b{bottom:0}
-#sub{position:absolute;left:0;right:0;bottom:13%;text-align:center;padding:0 16px;font-size:clamp(15px,3.6vw,24px);text-shadow:0 2px 8px #000;min-height:2em}
-#sub b{color:var(--g)}#skip{position:absolute;top:calc(12% + 8px);right:12px;background:#0008;color:#fff;border:1px solid #fff4;border-radius:20px;padding:6px 14px}
-#pwr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:#04120c;color:var(--g);border:2px solid var(--g);border-radius:40px;padding:14px 28px;font-size:18px;font-weight:700;letter-spacing:2px;animation:pu 1.4s infinite}
-@keyframes pu{50%{box-shadow:0 0 30px var(--g)}}
-#boot{display:none;background:#000;color:#9fe;font:14px monospace;padding:24px;white-space:pre-wrap}
-#os{display:none;background:#03080b}#wall{position:absolute;inset:0;width:100%;height:100%}
-#os:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#0a4a4a55,#02060a 75%);pointer-events:none}
-#logo{position:absolute;right:6%;bottom:18%;font:700 clamp(28px,7vw,80px)/1 system-ui;color:#0f84;letter-spacing:6px;pointer-events:none}
-#icons{position:absolute;left:8px;top:12px;display:flex;flex-direction:column;gap:12px}
-.ic{width:78px;text-align:center;padding:6px 2px;border-radius:8px;border:1px solid transparent}.ic.sel{background:#ffffff1f;border-color:#fff3}
-.ic i{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 4px;border-radius:13px;font-size:26px;font-style:normal;box-shadow:0 4px 12px #0008}.ic span{font-size:12px;text-shadow:0 1px 3px #000}
-#wins{position:absolute;inset:0 0 46px 0;pointer-events:none}
-.win{position:absolute;pointer-events:auto;background:var(--p);border:1px solid var(--l);border-radius:10px;box-shadow:0 14px 44px #000b;display:flex;flex-direction:column;overflow:hidden;animation:pop .18s ease-out}
-.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}.win.act{border-color:#3d5a78}
-@keyframes pop{from{opacity:0;transform:scale(.93)}}
-.th{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:#0d1621;touch-action:none}.th b{flex:1;font-size:13px}
-.th button{width:28px;height:24px;border:0;border-radius:6px;background:#1c2a3b;color:#cfe}.th button:hover{background:#2c4058}.th .x:hover{background:#d33}
-.wb{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
-.b{background:var(--g);color:#012;border:0;padding:8px 12px;border-radius:8px;font-weight:700;white-space:nowrap}.b2{background:#233449;color:#dbe8f2}.b:disabled{opacity:.35;cursor:default}
-.card{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0d1621;border:1px solid var(--l);border-radius:10px;padding:10px;margin:0 0 8px}.card.col{flex-direction:column;align-items:stretch}
-.card.sel{cursor:pointer}.card.on{border-color:var(--g)}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.w{justify-content:flex-start;margin:6px 0}
-.m{color:var(--m);font-size:12px;margin:2px 0}.r{text-align:right}.pos{color:#3ddc84}.neg{color:#ff6b6b}.big{font-size:32px;font-weight:700;color:var(--g)}
-.pb{height:8px;background:#1b2838;border-radius:5px;overflow:hidden;margin-top:6px;min-width:90px}.pb i{display:block;height:100%;background:var(--g)}
-.addr{background:#0a121b;border:1px solid var(--l);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--m);margin-bottom:8px}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tb{background:#1a2736;color:var(--m);border:0;border-radius:8px 8px 0 0;padding:7px 14px}.tb.on{background:var(--g);color:#012;font-weight:700}
-input{background:#0a121b;border:1px solid var(--l);color:#fff;border-radius:8px;padding:8px;font-size:16px;width:100%;user-select:text}
-#tb{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#0a121bee;border-top:1px solid var(--l);backdrop-filter:blur(8px)}
-#tb button{background:#16222f;border:1px solid transparent;color:#dbe8f2;border-radius:8px;height:34px;padding:0 10px}#tb .on{border-color:var(--g)}#tb .sb{background:var(--g);color:#012;font-weight:700}
-.tr{margin-left:auto;display:flex;gap:12px;font-size:12px;white-space:nowrap}
-#sm{display:none;position:absolute;left:8px;bottom:52px;background:#0d1621;border:1px solid var(--l);border-radius:10px;padding:8px;min-width:200px}#sm.on{display:block}.mi{padding:9px 10px;border-radius:6px;cursor:pointer}.mi:hover{background:#1c2a3b}
-#toasts{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;display:flex;flex-direction:column;gap:6px;z-index:9999;pointer-events:none}
-.toast{background:#0d1621ee;border:1px solid var(--g);color:#dff;padding:8px 12px;border-radius:8px;animation:pop .2s;max-width:80vw}
-#story{display:none;z-index:9998;background:#000e;place-items:center;text-align:center;padding:24px;font-size:clamp(16px,4vw,26px);line-height:1.6}#story p{margin:12px 0;animation:pop 1s}
-#cur{position:fixed;left:0;top:0;width:18px;height:18px;pointer-events:none;z-index:99999;display:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M1 1l14 7-6 2-2 6z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E")}
-@media(pointer:fine){#os,#os *{cursor:none!important}#cur{display:block}}
-@media(max-width:700px){.tw span{display:none}}
-</style></head><body>
-<div id="intro"><canvas id="cv"></canvas><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><button id="skip">Skip ▸▸</button><button id="pwr">⏻ POWER ON</button></div>
-<div id="boot"></div>
-<div id="os"><canvas id="wall"></canvas><div id="logo">MATRIX OS</div><div id="icons"></div><div id="wins"></div><div id="sm"></div><div id="tb"></div></div>
-<div id="toasts"></div><div id="story"></div><div id="cur"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20px}
+.box{border:2px solid #0f0;padding:20px;border-radius:15px;margin:10px}
+button{background:#0f0;color:#000;border:none;padding:12px 20px;margin:5px;border-radius:10px;font-weight:bold;font-size:16px}
+h1{font-size:28px}
+#price{font-size:32px;color:#fff}
+.saved{color:#0ff;font-size:12px}
+</style>
+</head>
+<body>
+<h1>💰 MATRIX CRYPTO</h1>
+<div class="box">
+<p>BALANCE YAKO (Inasave yenyewe)</p>
+<h2 id="balance">$1000</h2>
+<p>BTC PRICE</p>
+<div id="price">$50000</div>
+<p id="coins">Coins: 0 BTC</p>
+<p class="saved" id="saveMsg">✅ Auto-Save ON</p>
+</div>
+<button onclick="buy()">BUY BTC</button>
+<button onclick="sell()">SELL BTC</button><br>
+<button onclick="resetGame()">RESET</button>
+<br><br>
+<a href="index.html" style="color:#0ff">⬅ RUDI MATRIX OS</a>
+
 <script>
-const $=s=>document.querySelector(s),KEY="matrixos_v1";
-const fmt=n=>{const a=Math.abs(n);return(n<0?"-":"")+"$"+(a>=1e9?(a/1e9).toFixed(2)+"B":a>=1e6?(a/1e6).toFixed(2)+"M":a>=1e4?Math.round(a).toLocaleString():a.toFixed(2))};
-const GIGS=[["Solve captchas",3,5,3],["Data entry",5,8,5],["Proofread an essay",8,12,8],["Design a logo",10,16,10],["Fix a website bug",14,20,12],["Transcribe a podcast",16,20,15]];
-const BIZ=[["Dropship Store",40,.4],["Print-on-Demand Shop",250,2.5],["SaaS Startup",2e3,16],["Game Studio",15e3,110],["Fintech Company",15e4,850],["Biotech Lab",2e6,1e4],["Space Logistics Co.",5e7,2.4e5],["Global Megacorp",8e8,3.6e6]];
-const PRODS=[["LumiGlow Lamp","Shenzhou Lights Co.",42],["AeroBuds Pro","Aerotek Supply",35],["PetPal Feeder","PawWorks Ltd.",48],["ZenMat Yoga Mat","FlexFab",40],["VoltBottle","HydroCore",55]];
-const ITEMS=[["Office PC","pc",150,.5],["Mechanical Keyboard","acc",60,.1],["Full HD Monitor","mon",200,.2],["Gaming PC","pc",900,.8],["Ultrawide Monitor","mon",1200,.3],["Webcam & Mic","acc",350,.15],["Workstation","pc",6e3,1.5],["Dual 4K Monitors","mon",9e3,.6],["Ergo Desk & Chair","acc",4e3,.3],["Quantum Rig","pc",8e4,3],["Holo Display","mon",2.5e5,1.5],["Matrix Mainframe","pc",2e6,8]];
-const IC={pc:"🖥️",mon:"📺",acc:"⌨️"};
-const ST=[["NEXA","Nexa Dynamics",50,.02],["QBYT","Quantbyte Inc.",12,.05],["GRNX","Greenex Energy",120,.015],["VLTR","Voltair Motors",300,.03]];
-const PR=[["Studio Flat",3e3,2],["Suburban House",25e3,15],["Apartment Block",3e5,190],["Office Tower",5e6,3200],["Resort Island",1e8,65e3]];
-const POSTS=[["📷 Selfie",1],["💸 Hustle post",1.3],["😂 Meme",1.8],["📦 Product review",1.1]];
-const SP=[["ZapCola",50,40],["LumiGlow",200,150],["VoltBottle",1e3,800],["NovaWear",5e3,4e3],["Orbital Air",5e4,5e4],["Nexa Dynamics",5e5,6e5]];
-const def=()=>({intro:0,cash:20,sav:0,tx:[],earned:0,fol:0,likes:0,posts:[],spc:{},items:[],biz:BIZ.map(_=>0),bizPaid:0,px:ST.map(s=>s[2]),sh:ST.map(_=>0),hist:ST.map(s=>[s[2]]),coin:null,po:PR.map(_=>0),pv:PR.map(_=>1),prod:-1,hot:0,hotAt:0,rev:0,ms:0,won:0,acc:0,pcd:0,t:0});
-let S,job=null,sel=0,tab={},wins={},z=10,armed=0,lastIc=[0,""],cnt=0;
-function load(){try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=def()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const mult=()=>1+S.items.reduce((a,i)=>a+ITEMS[i][3],0);
-const pcName=()=>{const p=S.items.filter(i=>ITEMS[i][1]=="pc");return p.length?ITEMS[p[p.length-1]][0]:"Cheap Laptop"};
-const bcost=i=>Math.ceil(BIZ[i][1]*1.15**S.biz[i]);
-const rent=()=>PR.reduce((a,p,i)=>a+p[2]*S.po[i]*S.pv[i],0);
-const bizInc=()=>{const f=S.prod>=0?PRODS[S.prod][2]/40*(S.prod==S.hot?2:1):1;return BIZ.reduce((a,b,i)=>a+b[2]*S.biz[i]*(i<2?f:1),0)*mult()};
-const nw=()=>S.cash+S.sav+S.px.reduce((a,p,i)=>a+p*S.sh[i],0)+(S.coin?S.coin.px*S.coin.sh:0)+PR.reduce((a,p,i)=>a+p[1]*S.pv[i]*S.po[i],0)+S.bizPaid;
-function add(a,d,n){S.cash+=a;if(a>0&&!n)S.earned+=a;if(d){S.tx.unshift({ts:Date.now(),d,a,n});S.tx.length=Math.min(S.tx.length,60)}}
-function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;$("#toasts").append(d);setTimeout(()=>d.remove(),3500)}
-function patch(a,b){const ac=a.childNodes,bc=b.childNodes;if(ac.length!==bc.length){a.innerHTML=b.innerHTML;return}
- for(let i=0;i<bc.length;i++){const x=ac[i],y=bc[i];if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName){x.replaceWith(y.cloneNode(true));continue}
-  if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;continue}
-  for(const t of [...y.attributes])if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);
-  for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);
-  patch(x,y)}}
-const B=(a,p,l,d,c)=>`<button class="b ${c||""}" data-a="${a}" data-p="${p??""}" ${d?"disabled":""}>${l}</button>`;
-/* ---------- APPS ---------- */
-function rBrowser(){const t=tab.browser|0,n=nw();
- let h=`<div class="addr">🔒 https://${["gigboard.net/freelance","bizfinder.io/opportunities","supplyhub.biz/products"][t]}</div><div class="tabs">${["Gigs","Business","Research"].map((x,i)=>`<button class="tb ${i==t?"on":""}" data-a="tab" data-p="browser:${i}">${x}</button>`).join("")}</div>`;
- if(t==0)h+=`<div class="m">Rig: <b>${pcName()}</b> · pay ×${mult().toFixed(2)}</div>`+GIGS.map((g,i)=>{const d=g[3]/Math.sqrt(mult()),run=job&&job.i==i;return `<div class="card"><div><b>${g[0]}</b><div class="m">${fmt(g[1]*mult())}–${fmt(g[2]*mult())} · ${d.toFixed(1)}s</div>${run?`<div class="pb"><i style="width:${Math.min(100,(1-(job.end-Date.now())/job.dur)*100)}%"></i></div>`:""}</div>${B("gig",i,run?"Working…":"Start",!!job)}</div>`}).join("");
- if(t==1)h+=`<div class="m">Passive income: <b class="pos">${fmt(bizInc()+rent())}/s</b> · costs rise 15% per purchase</div>`+BIZ.map((b,i)=>{if(n<b[1]*.4&&!S.biz[i])return `<div class="card"><div><b>🔒 ${b[0]}</b><div class="m">Unlocks at net worth ${fmt(b[1]*.4)}</div></div></div>`;const c=bcost(i);return `<div class="card"><div><b>${b[0]}</b> ×${S.biz[i]}<div class="m">+${fmt(b[2]*mult())}/s each</div></div>${B("biz",i,"Buy "+fmt(c),S.cash<c)}</div>`}).join("");
- if(t==2)h+=`<div class="m">Trends shift every 90s. Dropship & POD stores earn double on the trending product, scaled by supplier margin.</div>`+B("research","","Research trends ($2)",S.cash<2||S.rev)+`<div style="height:8px"></div>`+PRODS.map((p,i)=>`<div class="card"><div><b>${p[0]}</b> ${S.rev&&S.hot==i?"🔥 Trending":""}<div class="m">Supplier: ${p[1]} · ${p[2]}% margin</div></div>${B("prod",i,S.prod==i?"Selling ✓":"Sell this",S.prod==i)}</div>`).join("");
- return h}
-function rBank(){const inc=S.tx.filter(t=>!t.n&&t.a>0).reduce((a,t)=>a+t.a,0),ex=S.tx.filter(t=>!t.n&&t.a<0).reduce((a,t)=>a-t.a,0),n=nw();
- return `<div class="card col"><div class="m">Checking balance</div><div class="big">${fmt(S.cash)}</div><div class="m">Savings: <b>${fmt(S.sav)}</b> (earns 1.2% per minute)</div><div class="row">${B("bk","d:.5","Deposit 50%",S.cash<1)}${B("bk","d:1","Deposit all",S.cash<1)}${B("bk","w:1","Withdraw all",S.sav<1,"b2")}</div></div>
- <div class="card"><div><div class="m">Net worth</div><b>${fmt(n)}</b></div><div style="flex:1"><div class="pb"><i style="width:${Math.min(100,Math.max(0,Math.log10(Math.max(n,1))/9*100))}%"></i></div><div class="m r">Goal: $1,000,000,000</div></div></div>
- <div class="row"><span class="pos">Income ${fmt(inc)}</span><span class="neg">Spent ${fmt(ex)}</span></div><div class="m">Recent transactions</div>`+(S.tx.slice(0,15).map(t=>`<div class="card"><div>${t.d}<div class="m">${new Date(t.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</div></div><b class="${t.a>=0?"pos":"neg"}">${t.a>=0?"+":""}${fmt(t.a)}</b></div>`).join("")||`<div class="m">No transactions yet.</div>`)}
-function rEstate(){return `<div class="m">Rental income: <b class="pos">${fmt(rent())}/s</b> · sell at market value</div>`+PR.map((p,i)=>{const v=p[1]*S.pv[i],ch=(S.pv[i]-1)*100;return `<div class="card"><div><b>${["🏢","🏡","🏘️","🏙️","🏝️"][i]} ${p[0]}</b> ×${S.po[i]}<div class="m">Value ${fmt(v)} <span class="${ch>=0?"pos":"neg"}">${ch.toFixed(1)}%</span> · rent ${fmt(p[2]*S.pv[i])}/s</div></div><div class="row">${B("pb",i,"Buy",S.cash<v)}${B("ps",i,"Sell",!S.po[i],"b2")}</div></div>`}).join("")}
-function assets(){const a=ST.map((s,i)=>({n:s[1],s:s[0],p:S.px[i],q:S.sh[i],h:S.hist[i]}));if(S.coin)a.push({n:S.coin.n,s:S.coin.s,p:S.coin.px,q:S.coin.sh,h:S.coin.h});return a}
-const pf=p=>p<1?"$"+p.toFixed(4):fmt(p);
-function rTrade(){const A=assets();if(sel>=A.length)sel=0;const a=A[sel];
- let h=`<div class="m">Portfolio <b>${fmt(A.reduce((x,y)=>x+y.p*y.q,0))}</b> · Cash ${fmt(S.cash)}</div><div class="card col"><div class="row"><span><b>${a.s}</b> ${a.n}</span><b>${pf(a.p)}</b></div><canvas id="ch" width="320" height="90" style="width:100%;height:90px"></canvas><div class="m">You own ${a.q<1e4?a.q.toFixed(2):Math.round(a.q).toLocaleString()} (${fmt(a.q*a.p)})</div><div class="row">${B("tr","b:.1","Buy 10%",S.cash<1)}${B("tr","b:1","Buy max",S.cash<1)}${B("tr","s:.5","Sell 50%",!a.q,"b2")}${B("tr","s:1","Sell all",!a.q,"b2")}</div></div>`;
- h+=A.map((x,i)=>{const c=(x.p/x.h[0]-1)*100;return `<div class="card sel ${i==sel?"on":""}" data-a="sel" data-p="${i}"><div><b>${x.s}</b><div class="m">${x.n}</div></div><div class="r">${pf(x.p)}<div class="${c>=0?"pos":"neg"}">${c.toFixed(1)}%</div></div></div>`}).join("");
- h+=S.coin?"":nw()<2e3?`<div class="card"><div><b>🔒 Launch your own crypto</b><div class="m">Unlocks at net worth $2,000</div></div></div>`:`<div class="card col"><b>🪙 Launch your own cryptocurrency</b><div class="m">$5,000 fee · you mint 1,000,000 coins. Followers on InstantGram pump the price.</div><input id="cn" maxlength="12" placeholder="Coin name"> ${B("coin","","Launch coin",S.cash<5000)}</div>`;
- return h}
-function rShop(){const n=nw();return `<div class="card"><div><b>Current setup</b><div class="m">${pcName()}</div></div><b class="pos">Income & pay ×${mult().toFixed(2)}</b></div>`+ITEMS.map((x,i)=>{const own=S.items.includes(i);if(!own&&n<x[2]*.3)return `<div class="card"><div><b>🔒 ${x[0]}</b><div class="m">Unlocks at net worth ${fmt(x[2]*.3)}</div></div></div>`;return `<div class="card"><div><b>${IC[x[1]]} ${x[0]}</b><div class="m">+${x[3]} multiplier</div></div>${B("buy",i,own?"Owned ✓":fmt(x[2]),own||S.cash<x[2])}</div>`}).join("")}
-const spay=i=>SP[i][2]+S.fol*.5;
-function rGram(){const cd=Math.max(0,S.pcd-Date.now());
- return `<div class="card"><div><b>@you_escape</b><div class="m">${S.fol.toLocaleString()} followers · ❤️ ${S.likes.toLocaleString()}</div></div>📸</div><div class="m">Create a post</div><div class="row w">${POSTS.map((p,i)=>B("post",i,p[0],cd>0,"b2")).join("")}</div>${cd>0?`<div class="m">Cooldown ${(cd/1000).toFixed(1)}s</div>`:""}<div class="m" style="margin-top:10px">Sponsorship offers</div>`+SP.map((s,i)=>{const ok=S.fol>=s[1],r=Math.max(0,(S.spc[i]||0)-Date.now());return `<div class="card"><div><b>${s[0]}</b><div class="m">${ok?"Pays "+fmt(spay(i))+(r?` · ready in ${Math.ceil(r/1000)}s`:""):"🔒 Needs "+s[1].toLocaleString()+" followers"}</div></div>${B("spon",i,"Accept",!ok||r>0)}</div>`}).join("")+`<div class="m" style="margin-top:10px">Recent posts</div>`+(S.posts.map(p=>`<div class="card"><span>${p[0]}</span><span class="m">❤️ ${p[1]}</span></div>`).join("")||`<div class="m">No posts yet. Start posting!</div>`)}
-const APPS={browser:["Browser","🌐",rBrowser,"#2563eb"],bank:["Bank","🏦",rBank,"#16a34a"],estate:["Estate","🏠",rEstate,"#d97706"],trading:["Trading","📈",rTrade,"#7c3aed"],shop:["Shop","🛒",rShop,"#db2777"],gram:["InstantGram","📸",rGram,"#e11d48"]};
-function drawChart(){const c=$("#ch");if(!c)return;const A=assets(),h=(A[sel]||A[0]).h,x=c.getContext("2d");x.clearRect(0,0,320,90);if(h.length<2)return;
- const mn=Math.min(...h),mx=Math.max(...h),up=h[h.length-1]>=h[0];x.strokeStyle=up?"#3ddc84":"#ff6b6b";x.lineWidth=2;x.beginPath();h.forEach((v,i)=>{const px=i/(h.length-1)*316+2,py=84-(v-mn)/(mx-mn||1)*78;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
-/* ---------- ACTIONS ---------- */
-function act(a,p){const A=(p||"").split(":");
- if(a=="tab")tab[A[0]]=+A[1];
- else if(a=="gig"&&!job){const d=GIGS[p][3]/Math.sqrt(mult())*1000;job={i:+p,end:Date.now()+d,dur:d}}
- else if(a=="biz"){const c=bcost(p);if(S.cash>=c){add(-c,"Bought "+BIZ[p][0]);S.bizPaid+=c;S.biz[p]++}}
- else if(a=="research"&&S.cash>=2){add(-2,"Market research");S.rev=1}
- else if(a=="prod")S.prod=+p;
- else if(a=="bk"){const f=+A[1];if(A[0]=="d"){const x=S.cash*f;S.cash-=x;S.sav+=x;S.tx.unshift({ts:Date.now(),d:"Transfer to savings",a:-x,n:1})}else{const x=S.sav;S.sav=0;S.cash+=x;S.tx.unshift({ts:Date.now(),d:"Transfer from savings",a:x,n:1})}}
- else if(a=="pb"){const v=PR[p][1]*S.pv[p];if(S.cash>=v){add(-v,"Bought "+PR[p][0]);S.po[p]++}}
- else if(a=="ps"&&S.po[p]){const v=PR[p][1]*S.pv[p];S.po[p]--;add(v,"Sold "+PR[p][0])}
- else if(a=="sel")sel=+p;
- else if(a=="tr"){const as=assets(),x=as[sel],f=+A[1];if(A[0]=="b"){const sp=S.cash*f;if(sp<.01)return;const q=sp/x.p;add(-sp,"Bought "+x.s);setQ(q)}else{const q=x.q*f;if(q<=0)return;add(q*x.p,"Sold "+x.s);setQ(-q)}}
- else if(a=="coin"){if(S.cash<5e3)return toast("You need $5,000 to launch a coin");const n=($("#cn").value.trim()||"MatrixCoin").slice(0,12);add(-5e3,"Launched "+n);S.coin={n,s:n.replace(/[^a-z0-9]/gi,"").slice(0,4).toUpperCase()||"MXC",px:.005,sh:1e6,h:[.005]};sel=ST.length;toast("🪙 "+n+" launched!")}
- else if(a=="buy"){const x=ITEMS[p];if(S.cash>=x[2]&&!S.items.includes(+p)){add(-x[2],"Bought "+x[0]);S.items.push(+p);toast("Installed "+x[0])}}
- else if(a=="post"&&Date.now()>=S.pcd){const P=POSTS[p],f=Math.max(1,Math.round((2+Math.random()*6)*P[1]*(1+Math.sqrt(S.fol)*.12))),l=Math.round(S.fol*(.1+Math.random()*.3)+Math.random()*8*P[1]);S.fol+=f;S.likes+=l;S.posts.unshift([P[0]+" +"+f+" followers",l]);S.posts.length=Math.min(8,S.posts.length);S.pcd=Date.now()+3000}
- else if(a=="spon"&&S.fol>=SP[p][1]&&Date.now()>=(S.spc[p]||0)){const v=spay(p);add(v,"Sponsor: "+SP[p][0]);S.spc[p]=Date.now()+6e4;toast("🤝 "+SP[p][0]+" paid "+fmt(v))}
- else if(a=="wmin"){wins[p].el.style.display="none";wins[p].min=1}
-else if(a=="wmax")wins[p].el.classList.toggle("max");
- else if(a=="wx"){wins[p].el.remove();delete wins[p]}
- else if(a=="tbw"){const w=wins[p];if(w.min){w.el.style.display="";w.min=0;focus(p)}else if(w.el.classList.contains("act")){act("wmin",p)}else focus(p)}
- else if(a=="sm"){$("#sm").classList.toggle("on");return rend()}
- else if(a=="replay"){S.intro=0;save();location.reload()}
- else if(a=="reset"){if(!armed){armed=1;setTimeout(()=>{armed=0},4000)}else{armed=0;const keep=1;S=def();S.intro=keep;job=null;Object.keys(wins).forEach(k=>{wins[k].el.remove();delete wins[k]});save();toast("Save erased. Back to $20.")}}
- else if(a=="keep"){$("#story").style.display="none"}
- save();rend()}
-function setQ(d){if(sel<ST.length)S.sh[sel]+=d;else S.coin.sh+=d}
-/* ---------- WINDOWS ---------- */
-function focus(id){Object.values(wins).forEach(w=>w.el.classList.remove("act"));wins[id].el.classList.add("act");wins[id].el.style.zIndex=++z}
-function openApp(id){if(wins[id]){wins[id].el.style.display="";wins[id].min=0;focus(id);return rend()}
- const [n,ic]=APPS[id],el=document.createElement("div"),k=Object.keys(wins).length,W=innerWidth,H=innerHeight-46;el.className="win"+(W<700?" max":"");
- el.style.cssText=`left:${110+k*26}px;top:${20+k*24}px;width:${Math.min(700,W-130)}px;height:${Math.min(540,H-40)}px`;
- el.innerHTML=`<div class="th"><b>${ic} ${n}</b><button data-a="wmin" data-p="${id}">–</button><button data-a="wmax" data-p="${id}">▢</button><button class="x" data-a="wx" data-p="${id}">✕</button></div><div class="wb"></div>`;
- $("#wins").append(el);wins[id]={el,min:0};el.onpointerdown=()=>focus(id);focus(id);
- const th=el.querySelector(".th");th.onpointerdown=e=>{if(e.target.closest("button")||el.classList.contains("max"))return;const ox=e.clientX-el.offsetLeft,oy=e.clientY-el.offsetTop;th.setPointerCapture(e.pointerId);th.onpointermove=m=>{el.style.left=Math.max(-200,Math.min(innerWidth-80,m.clientX-ox))+"px";el.style.top=Math.max(0,m.clientY-oy)+"px"};th.onpointerup=()=>{th.onpointermove=null}};rend()}
-function rend(){for(const id in wins){const wb=wins[id].el.querySelector(".wb"),ae=document.activeElement;if(ae&&ae.tagName=="INPUT"&&wb.contains(ae))continue;const t=document.createElement("div");t.innerHTML=APPS[id][2]();patch(wb,t)}drawChart();
- const t=document.createElement("div");t.innerHTML=`<button class="sb" data-a="sm">⊞ MATRIX OS</button>`+Object.keys(wins).map(id=>`<button class="tw ${wins[id].el.classList.contains("act")&&!wins[id].min?"on":""}" data-a="tbw" data-p="${id}">${APPS[id][1]} <span>${APPS[id][0]}</span></button>`).join("")+`<div class="tr"><span>Net worth <b>${fmt(nw())}</b></span><span>${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span></div>`;patch($("#tb"),t);
- const m=document.createElement("div");m.innerHTML=`<div class="mi" data-a="replay">▶ Replay intro</div><div class="mi" data-a="reset">${armed?"⚠ Click again to erase save":"🗑 Reset save"}</div><div class="m" style="padding:6px 10px">MATRIX OS 1.0 · autosaves</div>`;patch($("#sm"),m)}
-document.addEventListener("click",e=>{const ic=e.target.closest(".ic");if(ic){const id=ic.dataset.ic,n=Date.now();document.querySelectorAll(".ic").forEach(x=>x.classList.toggle("sel",x==ic));if(lastIc[1]==id&&n-lastIc[0]<450){openApp(id);lastIc=[0,""]}else lastIc=[n,id];return}
- const b=e.target.closest("[data-a]");if(b)act(b.dataset.a,b.dataset.p);else{$("#sm").classList.remove("on");if(!e.target.closest(".win"))document.querySelectorAll(".ic").forEach(x=>x.classList.remove("sel"))}});
-addEventListener("pointermove",e=>{const c=$("#cur");c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
-/* ---------- GAME LOOP ---------- */
-function tick(){S.t++;
- S.px=S.px.map((p,i)=>{p=Math.max(.5,p*(1+(Math.random()-.5)*ST[i][3]+.0003));S.hist[i].push(p);if(S.hist[i].length>60)S.hist[i].shift();return p});
- if(S.coin){const c=S.coin;c.px=Math.min(50,Math.max(1e-4,c.px*(1+(Math.random()-.5)*.12+.0009*Math.min(1,S.fol/1e4))));c.h.push(c.px);if(c.h.length>60)c.h.shift()}
- S.pv=S.pv.map(v=>Math.min(3,Math.max(.6,v*(1+(Math.random()-.5)*.006+.0002))));
- if(S.t-S.hotAt>90){S.hotAt=S.t;S.hot=Math.random()*PRODS.length|0;S.rev=0}
- const inc=bizInc()+rent();if(inc){S.cash+=inc;S.earned+=inc;S.acc+=inc;if(S.t%10==0){S.tx.unshift({ts:Date.now(),d:"Business & rental income",a:S.acc});S.tx.length=Math.min(S.tx.length,60);S.acc=0}}
- if(S.sav)S.sav*=1.0002;
- const MS=[100,1e3,1e4,1e5,1e6,1e7,1e8,5e8],n=nw();while(S.ms<MS.length&&n>=MS[S.ms]){toast("🏆 Net worth reached "+fmt(MS[S.ms]));S.ms++}
- if(!S.won&&n>=1e9){S.won=1;story()}
- if(S.t%5==0)save()}
-function frame(){if(job&&Date.now()>=job.end){const g=GIGS[job.i],p=(g[1]+Math.random()*(g[2]-g[1]))*mult();add(p,"Freelance: "+g[0]);toast("+"+fmt(p)+" · "+g[0]);job=null;save()}
- if(++cnt%4==0)tick();rend()}
-function story(){const L=["It’s been years since that day at the front door…","The news is everywhere: you are a BILLIONAIRE.","Your mother watches the screen, hands trembling.","“I didn’t believe you. I was so wrong.”","“I’m proud of you, son. So proud.” 💚"],s=$("#story");s.style.display="grid";s.innerHTML="<div id='sl'></div>";L.forEach((t,i)=>setTimeout(()=>{$("#sl").insertAdjacentHTML("beforeend","<p>"+t+"</p>");if(i==L.length-1)$("#sl").insertAdjacentHTML("beforeend",B("keep","","Keep playing ▸"))},i*2600))}
-function wall(){const c=$("#wall"),x=c.getContext("2d");let cols=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();addEventListener("resize",rs);
- setInterval(()=>{const W=c.width,H=c.height,fs=16;while(cols.length<W/fs)cols.push(Math.random()*H/fs|0);x.fillStyle="rgba(2,8,10,.12)";x.fillRect(0,0,W,H);x.fillStyle="#0f9";x.font=fs+"px monospace";cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*fs,y*fs);cols[i]=y*fs>H&&Math.random()>.96?0:y+1})},70)}
-function startOS(first){$("#intro").style.display="none";const b=$("#boot");const go=()=>{b.style.display="none";$("#os").style.display="block";
-  $("#icons").innerHTML=Object.keys(APPS).map(id=>`<div class="ic" data-ic="${id}"><i style="background:${APPS[id][3]}">${APPS[id][1]}</i><span>${APPS[id][0]}</span></div>`).join("");wall();setInterval(frame,250);rend();
-  if(first){S.intro=1;save();setTimeout(()=>toast("👩 Mom gave you $20. Double-click an icon to open an app."),400)}};
- if(!first)return go();b.style.display="block";const L=["MATRIX BIOS v1.0","Memory test .......... 512K OK","Detecting storage ..... OK","Network ............... connected","Loading MATRIX OS ..."];b.textContent="";L.forEach((t,i)=>setTimeout(()=>b.textContent+=t+"\n",i*450));setTimeout(go,L.length*450+500)}
-/* ---------- 3D INTRO ---------- */
-function intro(){let ok=1,raf;const pw=$("#pwr");pw.onclick=()=>{cancelAnimationFrame(raf);startOS(1)};
- try{const cv=$("#cv"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,60);
- sc.background=new THREE.Color(0x0d1320);sc.fog=new THREE.Fog(0x0d1320,10,26);
- const M=(c,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.85,emissive:e||0}),
- box=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);(p||sc).add(m);return m},
- cyl=(r1,r2,h,c,y,g)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,14),M(c));m.position.y=y;g.add(m);return m};
- sc.add(new THREE.AmbientLight(0x8899bb,.7));const l1=new THREE.PointLight(0xffd9a0,1.2,18);l1.position.set(0,3.6,1.5);sc.add(l1);const l2=new THREE.PointLight(0x88aaff,.8,12);l2.position.set(9,2.5,2);sc.add(l2);
- box(40,.2,16,0x3b2f2a,4,-.1,1);box(16,4,.2,0x6a7a96,-.5,2,-3);box(.2,4,2.4,0x6a7a96,5.5,2,-1.8);box(.2,4,4.4,0x6a7a96,5.5,2,2.8);box(.2,1.6,1.2,0x6a7a96,5.5,3.2,0);
- box(2.4,1.4,.1,0xffe9a8,-3,2.2,-2.88).material.emissive.set(0x665530);box(2,.8,1,0x8a3a4a,-4,.4,-2.2);box(5,.02,3,0x2a3550,0,.01,1);
- box(7,.1,6,0x555a63,9,.02,1);box(.2,4,8,0x6a7a96,6.5,2,-2.5).visible=false;box(5,3.5,.2,0x4a5a78,9,1.75,-2);box(1,1.8,.1,0xffe9a8,9,1.5,-1.88).material.emissive.set(0x554420);
- const crate=box(.9,.5,.7,0x7a5a3a,9,.25,.4);crate.visible=false;
- const pts=new THREE.BufferGeometry(),pa=[];for(let i=0;i<200;i++)pa.push(Math.random()*40-10,6+Math.random()*10,-8-Math.random()*8);pts.setAttribute("position",new THREE.Float32BufferAttribute(pa,3));sc.add(new THREE.Points(pts,new THREE.PointsMaterial({color:0xffffff,size:.08})));
- const person=(body,hair,skirt)=>{const g=new THREE.Group();cyl(.28,skirt?.42:.34,1,body,.95,g);cyl(.2,.2,.6,0x222733,.3,g);const h=new THREE.Mesh(new THREE.SphereGeometry(.24,20,16),M(0xe8b894));h.position.y=1.7;g.add(h);const hr=new THREE.Mesh(new THREE.SphereGeometry(.26,16,12,0,6.3,0,1.7),M(hair));hr.position.y=1.74;g.add(hr);
-  const arm=s=>{const a=new THREE.Group(),m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.7,8),M(body));m.position.y=-.35;a.add(m);a.position.set(s*.36,1.4,0);g.add(a);return a};g.aL=arm(-1);g.aR=arm(1);g.head=h;sc.add(g);return g};
- const mom=person(0xc0508a,0x888890,1),son=person(0x3a6ea5,0x2a1a10);mom.rotation.y=Math.PI/2;son.rotation.y=-Math.PI/2;
- const door=new THREE.Group();door.position.set(5.45,0,-.6);box(.1,2.4,1.2,0x7a4a2a,0,1.2,.6,door);sc.add(door);
- const lap=new THREE.Group(),lid=new THREE.Group();box(.7,.04,.5,0x8a8f99,0,0,0,lap);lid.position.set(0,.02,-.25);lap.add(lid);box(.7,.5,.03,0x6a6f79,0,.25,0,lid);
- const scr=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),new THREE.MeshStandardMaterial({color:0x021a10,emissive:0x000000}));scr.position.set(0,.25,.02);lid.add(scr);box(.3,.01,.14,0x3a9a4a,.1,.03,.05,lap);sc.add(lap);
- const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
- const SUBS=[[.4,3.8,"MOM","You’re 22. Get a job already!"],[4.3,7.8,"YOU","No. I’m going to get rich… using a computer."],[8.3,11.8,"MOM","A computer?! Sure. Out of my house, then!"],[12.3,15.8,"MOM","Take this junk laptop and $20. Don’t come back broke."],[16.3,19,"YOU","Watch me, Mom."],[20.3,23.5,"YOU","Time to escape the Matrix."]];
- let T=0,cl=new THREE.Clock(),look=new THREE.Vector3(0,1.3,0);cam.position.set(0,1.8,5.2);
- $("#skip").onclick=()=>{T=Math.max(T,24.2)};
- const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();addEventListener("resize",rs);
- const loop=()=>{raf=requestAnimationFrame(loop);T+=cl.getDelta();const t=T;
-  mom.position.x=-1.2+1.8*sm(9,12,t);const mA=t<4?-1+Math.sin(t*8)*.4:t<8?0:t<11.5?-1.5:t<15.5?-1.3:0,ho=t>=11.5&&t<15.5?-1.3:0;
-  mom.aR.rotation.x+=(mA-mom.aR.rotation.x)*.2;mom.aL.rotation.x+=(ho-mom.aL.rotation.x)*.2;mom.head.rotation.y=t<4?Math.sin(t*6)*.15:0;
-  const sA=t>=13.5&&t<17?-1.2:t>=4&&t<8?-.6:0;son.aR.rotation.x+=(sA-son.aR.rotation.x)*.2;son.aL.rotation.x+=((t>=13.5&&t<17?-1.2:0)-son.aL.rotation.x)*.2;son.head.rotation.y=t>=4&&t<8?Math.sin(t*5)*.4:0;
-  if(t<19.5){son.position.set(1.6+3.2*sm(16.5,19,t),0,0);son.rotation.y=-1.57+3.14*sm(15.8,16.8,t);door.rotation.y=1.4*sm(16.8,18.3,t);
-   const hx=t<13.5?mom.position.x+.5:son.position.x+.1;lap.position.set(t<13.5?hx:hx,1.05,.4);if(t>13.5&&t<15)lap.position.x=mom.position.x+.5+(son.position.x+.1-mom.position.x-.5)*sm(13.5,15,t);lid.rotation.x=1.57}
-  else{son.position.set(9,-.42,-.5);son.rotation.y=Math.PI;crate.visible=true;lap.position.set(9,.52,.4);lid.rotation.x=1.57-1.82*sm(20.5,22.5,t);scr.material.emissive.setRGB(0,.35*sm(22.5,23.5,t),.12*sm(22.5,23.5,t))}
-  const P=t<4?[[0,1.8,5.2],[-.2,1.3,0]]:t<8?[[3.3,1.7,3],[1.6,1.5,0]]:t<12?[[-.5,1.7,4.5],[.5,1.3,0]]:t<16?[[1.2,1.5,2.6],[1,1.1,0]]:t<19.5?[[2.8,1.8,4.8],[3.5,1.3,0]]:t<24?[[9,1.3,3.4],[9,.8,0]]:[[9,.95,1.6],[9,.85,.3]];
-  cam.position.lerp(new THREE.Vector3(...P[0]),.04);look.lerp(new THREE.Vector3(...P[1]),.06);cam.lookAt(look);
-  const s=SUBS.find(x=>t>=x[0]&&t<x[1]);$("#sub").innerHTML=s?`<b>${s[2]}:</b> ${s[3]}`:"";
-  pw.style.display=t>=24?"block":"none";$("#skip").style.display=t>=24?"none":"block";R.render(sc,cam)};loop()}
- catch(e){ok=0;pw.style.display="block";$("#skip").style.display="none";$("#sub").textContent="Your mother gave you a cheap computer and $20. Time to escape the Matrix."}}
-load();if(S.intro)startOS(0);else intro();
-</script></body></html>
+// --- SAVE SYSTEM ---
+let balance = localStorage.getItem('matrix_balance');
+let coins = localStorage.getItem('matrix_coins');
+balance = balance ? parseFloat(balance) : 1000;
+coins = coins ? parseFloat(coins) : 0;
+let price = 50000;
+
+function saveGame(){
+  localStorage.setItem('matrix_balance', balance);
+  localStorage.setItem('matrix_coins', coins);
+  document.getElementById('saveMsg').innerText = "✅ Saved: " + new Date().toLocaleTimeString();
+}
+
+function update(){
+  document.getElementById('balance').innerText = "$" + balance.toFixed(2);
+  document.getElementById('coins').innerText = "Coins: " + coins.toFixed(4) + " BTC";
+  document.getElementById('price').innerText = "$" + price.toFixed(0);
+}
+
+function buy(){
+  if(balance >= price){
+    balance -= price; coins += 1; saveGame(); update();
+  } else alert("Pesa haitoshi!");
+}
+function sell(){
+  if(coins >= 1){
+    balance += price; coins -= 1; saveGame(); update();
+  } else alert("Huna coins!");
+}
+function resetGame(){
+  if(confirm("Ufute save yote?")){
+    balance=1000; coins=0; saveGame(); update();
+  }
+}
+
+// Price inabadilika kila sekunde 2
+setInterval(()=>{
+  price += (Math.random()-0.5)*2000;
+  if(price<1000) price=1000;
+  update();
+},2000);
+
+update();
+saveGame();
+</script>
+</body>
+</html>
