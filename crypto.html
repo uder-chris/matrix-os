@@ -1,78 +1,47 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MATRIX CRYPTO</title>
-<style>
-body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20px}
-.box{border:2px solid #0f0;padding:20px;border-radius:15px;margin:10px}
-button{background:#0f0;color:#000;border:none;padding:12px 20px;margin:5px;border-radius:10px;font-weight:bold;font-size:16px}
-h1{font-size:28px}
-#price{font-size:32px;color:#fff}
-.saved{color:#0ff;font-size:12px}
-</style>
-</head>
-<body>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATRIX CRYPTO - OFFLINE MINING</title>
+<style>body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20px}.box{border:2px solid #0f0;padding:20px;border-radius:15px}button{background:#0f0;color:#000;border:none;padding:12px 20px;margin:5px;border-radius:10px;font-weight:bold;font-size:16px}.off{color:#ff0;border:1px solid #ff0;padding:10px;border-radius:10px;margin:10px}</style>
+</head><body>
 <h1>💰 MATRIX CRYPTO</h1>
-<div class="box">
-<p>BALANCE YAKO (Inasave yenyewe)</p>
-<h2 id="balance">$1000</h2>
-<p>BTC PRICE</p>
-<div id="price">$50000</div>
-<p id="coins">Coins: 0 BTC</p>
-<p class="saved" id="saveMsg">✅ Auto-Save ON</p>
-</div>
-<button onclick="buy()">BUY BTC</button>
-<button onclick="sell()">SELL BTC</button><br>
-<button onclick="resetGame()">RESET</button>
-<br><br>
-<a href="index.html" style="color:#0ff">⬅ RUDI MATRIX OS</a>
-
+<div class="box"><p>BALANCE</p><h2 id="balance"></h2><p>BTC PRICE</p><h2 id="price" style="color:#fff"></h2><p id="coins"></p><p>⛏️ Mining: +$5 / sekunde hata ukiwa nje</p><p id="saveMsg" style="color:#0ff">✅ Auto-Save ON</p></div>
+<div id="offlineBox" class="off" style="display:none"></div>
+<button onclick="buy()">BUY</button><button onclick="sell()">SELL</button><br><button onclick="resetGame()">RESET</button><br><br><a href="index.html" style="color:#0ff">⬅ RUDI MATRIX OS</a>
 <script>
-// --- SAVE SYSTEM ---
-let balance = localStorage.getItem('matrix_balance');
-let coins = localStorage.getItem('matrix_coins');
-balance = balance ? parseFloat(balance) : 1000;
-coins = coins ? parseFloat(coins) : 0;
+let balance = parseFloat(localStorage.getItem('matrix_balance')) || 1000;
+let coins = parseFloat(localStorage.getItem('matrix_coins')) || 0;
 let price = 50000;
+let lastTime = parseInt(localStorage.getItem('matrix_last_time')) || Date.now();
+
+// --- OFFLINE EARNINGS: Ukifunga tab, pesa inaendelea ---
+let now = Date.now();
+let diffSec = Math.floor((now - lastTime) / 1000);
+if(diffSec > 10){
+  let earned = diffSec * 5; // $5 kwa kila sekunde uliokuwa nje
+  balance += earned;
+  document.getElementById('offlineBox').style.display='block';
+  document.getElementById('offlineBox').innerHTML = "🎉 KARIBU TENA BOSS!<br>Ulikuwa nje kwa " + diffSec + " sekunde<br>Umeearn <b>+$" + earned.toFixed(0) + "</b> ukiwa offline!";
+}
 
 function saveGame(){
-  localStorage.setItem('matrix_balance', balance);
-  localStorage.setItem('matrix_coins', coins);
-  document.getElementById('saveMsg').innerText = "✅ Saved: " + new Date().toLocaleTimeString();
+  localStorage.setItem('matrix_balance',balance);
+  localStorage.setItem('matrix_coins',coins);
+  localStorage.setItem('matrix_last_time', Date.now());
+  document.getElementById('saveMsg').innerText="✅ Ime-save: "+new Date().toLocaleTimeString();
 }
-
 function update(){
-  document.getElementById('balance').innerText = "$" + balance.toFixed(2);
-  document.getElementById('coins').innerText = "Coins: " + coins.toFixed(4) + " BTC";
-  document.getElementById('price').innerText = "$" + price.toFixed(0);
+  document.getElementById('balance').innerText="$"+balance.toFixed(2);
+  document.getElementById('coins').innerText="Coins: "+coins.toFixed(4)+" BTC";
+  document.getElementById('price').innerText="$"+price.toFixed(0);
 }
+function buy(){if(balance>=price){balance-=price;coins+=1;saveGame();update();}else alert("Pesa haitoshi!");}
+function sell(){if(coins>=1){balance+=price;coins-=1;saveGame();update();}else alert("Huna coins!");}
+function resetGame(){if(confirm("Futa save yote?")){balance=1000;coins=0;saveGame();update();}}
 
-function buy(){
-  if(balance >= price){
-    balance -= price; coins += 1; saveGame(); update();
-  } else alert("Pesa haitoshi!");
-}
-function sell(){
-  if(coins >= 1){
-    balance += price; coins -= 1; saveGame(); update();
-  } else alert("Huna coins!");
-}
-function resetGame(){
-  if(confirm("Ufute save yote?")){
-    balance=1000; coins=0; saveGame(); update();
-  }
-}
+// Mining inaendelea kila sekunde hata ukiwa humu ndani
+setInterval(()=>{ balance += 5; price += (Math.random()-0.5)*2000; if(price<1000)price=1000; saveGame(); update(); },1000);
 
-// Price inabadilika kila sekunde 2
-setInterval(()=>{
-  price += (Math.random()-0.5)*2000;
-  if(price<1000) price=1000;
-  update();
-},2000);
-
-update();
-saveGame();
-</script>
-</body>
-</html>
+// Save muda kila ukifunga tab
+window.addEventListener('beforeunload', saveGame);
+update(); saveGame();
+</script></body></html>
